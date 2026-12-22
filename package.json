@@ -1,0 +1,15 @@
+{
+  "name": "room-openings-card",
+  "version": "0.0.1",
+  "description": "Home Assistant dashboard card for the windows, doors and garage doors of a room",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "yaml": "^2.9.1"
+  }
+}
