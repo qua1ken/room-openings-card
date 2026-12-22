@@ -27,9 +27,9 @@
 
 ## 5. Repository
 
-- [ ] 5.1 `README.md` (Englisch) und `README.de.md` mit Screenshot, Installation über den Marketplace, allen Optionen, Beispielen und Hinweis zur Dauer; jedes YAML-Beispiel wird im Test von der Karte akzeptiert
+- [x] 5.1 `README.md` (Englisch) und `README.de.md` mit Screenshot, Installation über den Marketplace, allen Optionen, Beispielen und Hinweis zur Dauer; jedes YAML-Beispiel wird im Test von der Karte akzeptiert
 - [x] 5.2 Workflows für Tests, HACS-Prüfung (`category: plugin`) und Release nach dem Vorbild von Dashboard Sync; YAML ist gültig und die Versionslogik mit `0.0.1` und `0.1.0` lokal geprüft
-- [ ] 5.3 Dateien und Git-Verlauf auf private Daten prüfen (Hostname, Name, E-Mail, eigene Entitäten); Suche ergibt keine Treffer
+- [x] 5.3 Dateien und Git-Verlauf auf private Daten prüfen (Hostname, Name, E-Mail, eigene Entitäten); Suche ergibt keine Treffer
 
 ## Workflow follow-up
 

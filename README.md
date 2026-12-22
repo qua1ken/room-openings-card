@@ -4,6 +4,8 @@
 
 A Home Assistant dashboard card that shows the windows, doors and garage doors of a room at a glance.
 
+![Card for an office with one closed and one open window](images/card.png)
+
 - Shows whether each opening is open, closed or unavailable, and how long it has been open.
 - The border shows the state of the whole room.
 - Works with `binary_sensor` and `cover` entities.

@@ -4,6 +4,8 @@
 
 Eine Dashboard-Karte für Home Assistant, die Fenster, Türen und Garagentore eines Raums auf einen Blick zeigt.
 
+![Karte für ein Büro mit einem geschlossenen und einem offenen Fenster](images/card.png)
+
 - Zeigt für jede Öffnung, ob sie offen, geschlossen oder nicht verfügbar ist und wie lange sie schon offen steht.
 - Der Rahmen zeigt den Zustand des ganzen Raums.
 - Funktioniert mit `binary_sensor`- und `cover`-Entitäten.
