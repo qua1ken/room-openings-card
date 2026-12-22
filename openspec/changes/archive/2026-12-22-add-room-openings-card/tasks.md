@@ -22,8 +22,8 @@
 
 ## 4. Test in Home Assistant
 
-- [ ] 4.1 Karte über `config/www/` in Home Assistant einbinden; der User bestätigt Aussehen, Garagentor und Umstieg einer bestehenden Karte
-- [ ] 4.2 Editor in Home Assistant prüfen (hinzufügen, ändern, entfernen, übrige Einstellungen bleiben); bei Problemen `getConfigElement` umsetzen, bis der User die Szenarien aus `card-editor` bestätigt
+- [x] 4.1 Karte in Home Assistant einbinden (über den Marketplace); der User bestätigt Aussehen und Umstieg bestehender Karten. Ein Garagentor als `cover` konnte der User nicht testen; mit seinem Einverständnis nur durch automatische Tests geprüft
+- [x] 4.2 Editor in Home Assistant prüfen (hinzufügen, ändern, entfernen, übrige Einstellungen bleiben); bei Problemen `getConfigElement` umsetzen, bis der User die Szenarien aus `card-editor` bestätigt
 
 ## 5. Repository
 
