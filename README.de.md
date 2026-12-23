@@ -84,6 +84,38 @@ windows:
     closed_icon: mdi:window-shutter
 ```
 
+## Warnung bei zu lange offenen Fenstern
+
+Die zweite Karte, **Room Openings Alert**, wird mit der ersten installiert. Sie bleibt unsichtbar, bis etwas zu lange offen ist. Dann zeigt sie einen Hinweis und spielt auf Wunsch einen Ton ab, und zwar auf dem Gerät, auf dem das Dashboard offen ist.
+
+```yaml
+type: custom:room-openings-alert
+windows:
+  - entity: binary_sensor.bad_fenster
+    name: Bad
+    sound: true
+    repeat: true
+doors:
+  - entity: binary_sensor.haustuer
+    name: Haustür
+    alert_after: 5
+```
+
+| Option | Beschreibung | Vorgabe |
+| --- | --- | --- |
+| `windows`, `doors`, `garage` | Wie oben, mit `entity`, `name` und `open_icon`. **Mindestens eine Angabe ist erforderlich.** | |
+| `alert_after` | Minuten bis zur Warnung | `15` |
+| `sound` | Ton abspielen | `false` |
+| `repeat` | Ton wiederholen, solange die Öffnung offen bleibt | `false` |
+| `repeat_after` | Minuten zwischen den Wiederholungen | `5` |
+
+`alert_after`, `sound`, `repeat` und `repeat_after` gelten für die ganze Karte. Bei einer einzelnen Öffnung angegeben, haben sie dort Vorrang. Im Beispiel gibt nur das Badfenster einen Ton, und die Haustür wird schon nach 5 Minuten gemeldet.
+
+- **Jede Seite:** Die Warnung funktioniert nur auf Seiten mit dieser Karte. Füge sie deshalb auf jeder Seite ein. Ein Seitenwechsel wiederholt den Ton nicht.
+- **Quittieren:** Der Knopf im Hinweis schaltet den Ton ab, bis die Öffnung geschlossen und wieder geöffnet wurde. Das gilt nur für das jeweilige Gerät.
+- **Ton nur bei sichtbarem Dashboard:** Bei ausgeschaltetem Bildschirm, mit der App im Hintergrund und beim Bearbeiten des Dashboards erklingt er nicht.
+- **Nach dem Laden einmal tippen:** Viele Browser erlauben Ton erst nach einer Berührung. Der Hinweis zeigt, wenn das nötig ist. Ein stummgeschaltetes iPhone oder iPad bleibt stumm.
+
 ## Gut zu wissen
 
 - Die Dauer zählt ab der letzten Zustandsänderung, die Home Assistant kennt. Nach einem Neustart von Home Assistant oder wenn ein Sensor zwischendurch nicht verfügbar war, beginnt sie neu.

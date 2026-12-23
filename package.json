@@ -1,6 +1,6 @@
 {
   "name": "room-openings-card",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Home Assistant dashboard card for the windows, doors and garage doors of a room",
   "private": true,
   "license": "MIT",

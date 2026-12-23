@@ -276,11 +276,14 @@ for (const file of ["README.md", "README.de.md"]) {
   test(`Beispiele in ${file} sind gültig`, () => {
     const readme = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
     const examples = [...readme.matchAll(/```yaml\n(.*?)```/gs)].map(([, yaml]) => parse(yaml));
-    assert.equal(examples.length, 3);
+    assert.deepEqual(
+      examples.map(({ type }) => type),
+      [...Array(3).fill("custom:room-openings-card"), "custom:room-openings-alert"],
+    );
     for (const { type, ...config } of examples) {
-      assert.equal(type, "custom:room-openings-card");
-      mount(config, hassWith({}));
-      Card.getConfigForm().assertConfig(config);
+      const tag = type.replace("custom:", "");
+      document.createElement(tag).setConfig(config);
+      customElements.get(tag).getConfigForm().assertConfig(config);
     }
   });
 }

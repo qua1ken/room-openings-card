@@ -84,6 +84,38 @@ windows:
     closed_icon: mdi:window-shutter
 ```
 
+## Alert for openings left open
+
+The second card, **Room Openings Alert**, is installed along with the first. It stays invisible until something has been open for too long. Then it shows a notice and, if you turn it on, plays a sound on the device where the dashboard is open.
+
+```yaml
+type: custom:room-openings-alert
+windows:
+  - entity: binary_sensor.bathroom_window
+    name: Bathroom
+    sound: true
+    repeat: true
+doors:
+  - entity: binary_sensor.front_door
+    name: Front door
+    alert_after: 5
+```
+
+| Option | Description | Default |
+| --- | --- | --- |
+| `windows`, `doors`, `garage` | As above, with `entity`, `name` and `open_icon`. **At least one item is required.** | |
+| `alert_after` | Minutes until the alert | `15` |
+| `sound` | Play a sound | `false` |
+| `repeat` | Repeat the sound while the opening stays open | `false` |
+| `repeat_after` | Minutes between repeats | `5` |
+
+`alert_after`, `sound`, `repeat` and `repeat_after` apply to the whole card. Set them on a single opening to override the card. In the example, only the bathroom window plays a sound, and the front door is reported after 5 minutes.
+
+- **Every page:** The alert only works on pages that contain the card, so add it to each page. Changing pages does not repeat the sound.
+- **Acknowledge:** The button in the notice stops the sound until the opening has been closed and opened again. This applies to the current device only.
+- **Sound needs a visible dashboard:** It does not play while the screen is off, the app is in the background or the dashboard is being edited.
+- **Tap once after loading:** Many browsers only allow sound after you have touched the page. The notice tells you when that is needed. A muted iPhone or iPad stays silent.
+
 ## Good to know
 
 - The duration counts from the last state change known to Home Assistant. It starts again after a restart of Home Assistant or when a sensor was unavailable in between.
