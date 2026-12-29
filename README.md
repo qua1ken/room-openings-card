@@ -4,7 +4,9 @@
 
 A Home Assistant dashboard card that shows the windows, doors and garage doors of a room at a glance.
 
-![Card for an office with one closed and one open window](images/card.png)
+[![Card for an office with one closed and one open window](images/card.png)](https://qua1ken.github.io/room-openings-card/demo/)
+
+**[Try the live demo](https://qua1ken.github.io/room-openings-card/demo/)**: open and close windows right in your browser, no Home Assistant needed.
 
 - Shows whether each opening is open, closed or unavailable, and how long it has been open.
 - The border shows the state of the whole room.

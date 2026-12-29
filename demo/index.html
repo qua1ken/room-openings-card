@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Room Openings Card – Live demo</title>
+  <style>
+    body { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; font: 16px/1.5 system-ui, sans-serif; background: light-dark(#fafafa, #111); color: light-dark(#212121, #e1e1e1); }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+    h2 { margin: 32px 0 4px; font-size: 20px; }
+    p { margin: 0 0 12px; }
+    a { color: light-dark(#0277bd, #4fc3f7); }
+    .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; align-items: start; }
+    .action { min-height: 44px; margin-bottom: 12px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 22px; background: none; color: inherit; font: inherit; cursor: pointer; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Room Openings Card</h1>
+  <p>Select a window or door to open or close it. In Home Assistant, this shows its details instead.</p>
+  <p id="failed" role="alert" hidden>The demo could not be loaded.</p>
+
+  <ha-embed-provider>
+    <div class="cards">
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:room-openings-card
+          name: Living room
+          windows:
+            - entity: binary_sensor.living_room_window_left
+              name: Left
+            - entity: binary_sensor.living_room_window_right
+              name: Right
+          doors:
+            - entity: binary_sensor.patio_door
+              name: Patio
+        </script>
+      </ha-embed-card>
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:room-openings-card
+          name: Garage
+          garage:
+            - entity: binary_sensor.garage_door
+        </script>
+      </ha-embed-card>
+    </div>
+
+    <h2>Room Openings Alert</h2>
+    <p>This card stays invisible until something has been open for too long, here the bathroom window for 15 minutes.</p>
+    <button class="action" id="skip" type="button" disabled>Leave the bathroom window open for 20 minutes</button>
+    <div class="cards">
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:room-openings-card
+          name: Bathroom
+          windows:
+            - entity: binary_sensor.bathroom_window
+        </script>
+      </ha-embed-card>
+      <ha-embed-card>
+        <script type="text/yaml">
+          type: custom:room-openings-alert
+          windows:
+            - entity: binary_sensor.bathroom_window
+              name: Bathroom
+        </script>
+      </ha-embed-card>
+    </div>
+  </ha-embed-provider>
+
+  <h2>Installation and options</h2>
+  <p>See the <a href="https://github.com/qua1ken/room-openings-card#readme">README</a> (<a href="https://github.com/qua1ken/room-openings-card/blob/main/README.de.md">Deutsch</a>).</p>
+
+  <script type="module">
+    const minutesAgo = (minutes) => new Date(Date.now() - minutes * 60000).toISOString();
+    const sensor = (id, name, deviceClass, state, minutes) => ({
+      entity_id: `binary_sensor.${id}`,
+      state,
+      last_changed: minutesAgo(minutes),
+      attributes: { friendly_name: name, device_class: deviceClass },
+    });
+    const provider = document.querySelector("ha-embed-provider");
+
+    // The provider reads its entities when the script of the demo loads.
+    const entities = document.createElement("script");
+    entities.type = "application/json";
+    entities.textContent = JSON.stringify([
+      sensor("living_room_window_left", "Living room left", "window", "off", 90),
+      sensor("living_room_window_right", "Living room right", "window", "on", 12),
+      sensor("patio_door", "Patio door", "door", "off", 200),
+      sensor("garage_door", "Garage door", "garage_door", "off", 300),
+      sensor("bathroom_window", "Bathroom window", "window", "off", 60),
+    ]);
+    provider.prepend(entities);
+
+    try {
+      await import("https://demo.home-assistant.io/embed.js");
+      await import("../dist/room-openings-card.js");
+      await customElements.whenDefined("ha-embed-provider");
+      await provider.updateComplete;
+
+      provider.addEventListener("hass-more-info", (event) => {
+        const { entityId } = event.detail;
+        const state = provider.hass.states[entityId].state === "on" ? "off" : "on";
+        provider.hass.mockEntities[entityId].update({ state });
+      });
+
+      // An update always counts as a change made now, so set all entities anew to go back in time.
+      const skip = document.getElementById("skip");
+      skip.addEventListener("click", () => {
+        provider.entities = Object.values(provider.hass.states)
+          .filter(({ entity_id }) => entity_id.startsWith("binary_sensor."))
+          .map(({ entity_id, state, last_changed, attributes }) =>
+            entity_id === "binary_sensor.bathroom_window"
+              ? { entity_id, state: "on", last_changed: minutesAgo(20), attributes }
+              : { entity_id, state, last_changed, attributes },
+          );
+      });
+      skip.disabled = false;
+    } catch (error) {
+      console.error(error);
+      document.getElementById("failed").hidden = false;
+    }
+  </script>
+</body>
+</html>

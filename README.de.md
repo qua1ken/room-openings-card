@@ -4,7 +4,9 @@
 
 Eine Dashboard-Karte für Home Assistant, die Fenster, Türen und Garagentore eines Raums auf einen Blick zeigt.
 
-![Karte für ein Büro mit einem geschlossenen und einem offenen Fenster](images/card.png)
+[![Karte für ein Büro mit einem geschlossenen und einem offenen Fenster](images/card.png)](https://qua1ken.github.io/room-openings-card/demo/)
+
+**[Live-Demo ausprobieren](https://qua1ken.github.io/room-openings-card/demo/)**: Fenster direkt im Browser öffnen und schließen, ganz ohne Home Assistant.
 
 - Zeigt für jede Öffnung, ob sie offen, geschlossen oder nicht verfügbar ist und wie lange sie schon offen steht.
 - Der Rahmen zeigt den Zustand des ganzen Raums.
