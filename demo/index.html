@@ -101,6 +101,9 @@
       await customElements.whenDefined("ha-embed-provider");
       await provider.updateComplete;
 
+      // The cards would follow the browser, but this page is in English.
+      provider.hass.updateHass({ language: "en", locale: { ...provider.hass.locale, language: "en" } });
+
       provider.addEventListener("hass-more-info", (event) => {
         const { entityId } = event.detail;
         const state = provider.hass.states[entityId].state === "on" ? "off" : "on";
